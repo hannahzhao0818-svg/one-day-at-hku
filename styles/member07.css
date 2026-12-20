@@ -1,0 +1,111 @@
+:root{--font-display:G6Title,Georgia,serif;--font-story:G6Story,Georgia,serif;--font-ui:G6UI,system-ui,sans-serif;--font-mono:G6Mono,monospace}
+body{margin:0;background:#f6edda;color:#234b3d}
+#loading{position:fixed;inset:45% 0 auto;text-align:center;font:24px Georgia}
+#room{min-height:100svh;background:radial-gradient(ellipse at 48% 40%,#fffaf0,#f3e7cb)}
+#room[data-n="3"]:not([hidden]){display:grid;place-items:center}
+#room[data-n="1"]{box-sizing:border-box;padding-block:1.5vh}
+.book01 [hidden]{display:none!important}
+.book01 .tools01 button:disabled,.book01 [data-turn]:disabled{opacity:.38;cursor:default}
+.book01 .prop-body01>.lib-cutout{filter:drop-shadow(2px 5px 4px #41281450)}
+.book01 .lit07 [data-prop-id=library_lamp]{filter:drop-shadow(0 0 24px #ffbb00)}
+[data-scene=prologue] .hero01,[data-scene=result06] .prop01{pointer-events:auto;cursor:pointer}
+[data-scene=result06] .prop01{cursor:zoom-in}
+[data-prop-id=prologue_book]{touch-action:none;z-index:5}
+.catch03{filter:drop-shadow(0 0 12px #ffbb00)}
+.book01.is-closed01 .spread01,.book01.is-closed01 .tools01,.book01.is-closed01 .reading01{visibility:hidden}
+.book01.is-opening01 .spread01{visibility:visible}
+.cover-face01{container-type:inline-size}
+.cover-face01 h2{font-size:min(6cqw,8svh)}
+.cover-art01{width:min(42%,460px);flex:1;min-height:0}
+.cover-art01 img{height:100%;object-fit:contain;object-position:bottom}
+.cover-art01 .cover-bag01{height:45%}
+.cover-art01 .cover-tower01{height:95%}
+.cover-art01 .cover-building01{height:82%}
+.again07{position:absolute;bottom:6%;right:5%;border:0;background:transparent;color:#f4e3bb;font:700 14px var(--font-ui);cursor:pointer;text-decoration:underline}
+.library .map07{top:5%;right:30%;height:3.7cqw;min-width:6cqw;font-size:1.4cqw;color:#fff2cd;background:#234b3d;border-radius:3cqw}
+#zoom,#restart{padding:14px;border:1px solid #a77f4e;border-radius:12px;background:#fff6e1;color:#234b3d;max-width:92vw}
+#zoom::backdrop,#restart::backdrop{background:#1b271fe0;backdrop-filter:blur(5px)}
+#zoom canvas{display:block;width:min(85vw,63svh);height:auto}
+#zoom button,#restart button{background:#234b3d;color:#fff6e1;font:16px var(--font-ui);padding:10px 16px;border:0;border-radius:30px;cursor:pointer}
+#zoom button{position:absolute;right:4px;top:4px;font-size:23px;padding:2px 11px}
+#restart{padding:24px;max-width:min(75vw,360px)}
+#restart h2{margin:0;font:26px var(--font-display)}
+#restart p{font:16px/1.5 var(--font-story)}
+#restart button[value=reset]{background:#963f35}
+#restart form{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-aspect-ratio:1/1){
+ .library .map07{top:13%;right:16%;height:10cqw;width:16cqw;font-size:3.5cqw}
+ .tools01{max-width:49vw;gap:4px}
+ .tools01 button{padding:6px 9px}
+ .book01.is-closed01 .volume01{aspect-ratio:.82}
+ .book01.is-closed01 .cover-face01{padding:10% 6%}
+ .cover-face01 h2{font-size:12cqw;margin-top:7%}
+ .cover-art01{width:87%}
+ .cover-tag01{margin:5% 0}
+ .again07{right:8%;bottom:5%;font-size:11px}
+}
+#room .nl-title,#room .nl-id-banner{color:#234b3d}
+#room .nl-eyebrow{color:#963f35}
+#room .nl-id-sub,#room .nl-subtitle{color:#755537}
+.book01.is-open01 .ribbon01{height:6%}
+.book01.is-open01 .volume01{width:min(92vw,128svh,1510px)}
+.book01.is-open01 .stage01{padding-top:4svh}
+.book01.is-open01 .storyline01 p{font-size:clamp(14px,min(1.35vw,2.12svh),21px)}
+.book01.is-open01 .title01{font-size:clamp(24px,min(3.6vw,5.1svh),60px)}
+.book01.is-open01 .subtitle01{font-size:clamp(13px,min(1.3vw,2.1svh),21px)}
+.book01.is-open01 .reading01{background:linear-gradient(transparent,#f8efdb 16%)}
+.book01 .tools01{max-width:48vw}
+@media (max-aspect-ratio:1/1){
+ .book01.is-open01 .volume01{width:95vw}
+ .book01 .tools01{position:absolute;top:1.3svh;right:3vw;margin:0;justify-content:flex-end;max-width:56vw}
+ .book01 .tools01 button{padding:5px 8px}
+ .book01 .masthead01{max-width:92vw}
+ .book01 .edition01{font-size:clamp(12px,3vw,18px)}
+ .book01 .eyebrow01{margin-top:10svh}
+ .book01 .reading01{bottom:3svh;gap:1.5svh}
+ .book01.is-open01 .reading01{padding-top:2svh}
+ .book01 .pager01{flex-wrap:wrap;justify-content:center;gap:8px}
+ .book01 .progress01{display:none}
+ .book01 .corners01 button:after{content:none}
+ .book01 .prompt01{font-size:13px;padding:10px 13px}
+ .book01 .g6-book-actions button{padding:8px 10px}
+ .book01.is-closed01 .cover-face01{padding-bottom:14%}
+ .book01.is-closed01 .again07{bottom:3%}
+}
+@media (max-height:620px) and (orientation:landscape){
+ .book01.is-open01 .edition01,.book01.is-open01 .subtitle01,.book01 .progress01,.book01 .storyline01 small{display:none}
+ .book01 .tools01{gap:3px;max-width:55vw}
+ .book01 .tools01 button{padding:5px 8px;font-size:10px}
+ .book01 .reading01{gap:8px}
+ .book01.is-open01 .storyline01 p{font-size:12px;line-height:1.15}
+ .book01 .prompt01,.book01 .g6-book-actions button{font-size:12px;padding:7px 9px}
+ .book01 .corners01 button {width:28px;height:28px}
+ .book01 .pager01{gap:5px}
+ .book01 .cover-face01{padding:3% 5%}
+ .book01 .cover-kicker01{font-size:8px}
+ .book01 .cover-sub01{font-size:13px}
+ .book01 .open-button01{padding:6px 12px}
+ .book01 .cover-tag01{font-size:10px}
+}
+.book01.is-open01:not(.ready07){pointer-events:none}
+.story03.inspect-host07{display:contents}
+.inspect-host07 .inside03 button img{display:block;max-width:100%;height:auto}
+.inspect-host07 .inspect03 button{cursor:pointer}
+@media(min-width:901px) and (max-height:800px){
+ #room[data-n="1"]{padding:0}
+ .nl-dressing-shell{padding-top:12px}
+ .nl-dressing-header{margin-bottom:12px}
+ .nl-title{font-size:36px}
+ .nl-preview-stage-wrap{height:245px}
+ .nl-preview-character-mount{height:220px;width:220px}
+ .nl-item-card{grid-template-columns:60px minmax(0,1fr);padding:7px 10px}
+ .nl-item-thumb{width:60px;height:60px}
+ .nl-preview-pane,.nl-preview-card,.nl-controls-pane{gap:8px}
+}
+
+.paperText07{box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.6em;background:#fff3d7;border:4px double #a67b48;color:#234b3d;width:100%;height:100%;padding:6%;overflow-wrap:anywhere;font:clamp(7px,min(1.1vw,1.6vh),18px)/1.25 Georgia,serif}
+.paperText07 h2,.paperText07 p{margin:0}
+.paperText07 h2{font-size:1.6em}
+.paperText07 p:first-of-type{font-size:1.4em;color:#963f35}
+#zoom .paperText07{width:min(82vw,560px);font-size:clamp(14px,2.3vh,20px);min-height:55vh}
+@media(max-width:650px){.prop-body01 .paperText07{font-size:1.45vw;gap:.4em}}

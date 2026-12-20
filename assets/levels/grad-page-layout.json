@@ -1,0 +1,598 @@
+{
+  "chapter": 4,
+  "id": "graduation",
+  "owner": "06",
+  "eyebrow": "CHAPTER 04 / 04 · THE GRADUATION",
+  "title": "Graduated Somehow",
+  "subtitle": "Graduation Hall",
+  "story": "One day. Two academic challenges. Questionable qualifications. And somehow, a graduation.",
+  "prompt": "Collect your graduation certificate.",
+  "hero": {
+    "page": "left",
+    "position": {
+      "left": 0.339,
+      "bottom": 0.14
+    },
+    "scale": 0.282,
+    "expression": "base"
+  },
+  "objects": [
+    {
+      "id": "grad_sky_1_left",
+      "asset": "member06/grad-sky.svg",
+      "page": "left",
+      "position": {
+        "left": 0.1,
+        "bottom": 0.43
+      },
+      "scale": 0.9,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 1,
+      "part": "sky",
+      "window": [
+        0,
+        0.5
+      ],
+      "height": 0.54
+    },
+    {
+      "id": "grad_sky_1_right",
+      "asset": "member06/grad-sky.svg",
+      "page": "right",
+      "position": {
+        "left": 0,
+        "bottom": 0.43
+      },
+      "scale": 0.9,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 1,
+      "part": "sky",
+      "window": [
+        0.5,
+        0.5
+      ],
+      "height": 0.54
+    },
+    {
+      "id": "grad_sun_2_left",
+      "asset": "member06/grad-sun.svg",
+      "page": "left",
+      "position": {
+        "left": 0.76,
+        "bottom": 0.54
+      },
+      "scale": 0.24,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 2,
+      "part": "sun",
+      "window": [
+        0,
+        0.857143
+      ]
+    },
+    {
+      "id": "grad_sun_2_right",
+      "asset": "member06/grad-sun.svg",
+      "page": "right",
+      "position": {
+        "left": 0,
+        "bottom": 0.54
+      },
+      "scale": 0.04,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 2,
+      "part": "sun",
+      "window": [
+        0.857143,
+        0.142857
+      ]
+    },
+    {
+      "id": "grad_moon_3_right",
+      "asset": "member06/grad-moon.svg",
+      "page": "right",
+      "position": {
+        "left": 0.049,
+        "bottom": 0.76
+      },
+      "scale": 0.094,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 3,
+      "part": "moon"
+    },
+    {
+      "id": "grad_cloud_4_left",
+      "asset": "member06/grad-cloud.svg",
+      "page": "left",
+      "position": {
+        "left": 0.62,
+        "bottom": 0.73
+      },
+      "scale": 0.12,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 4,
+      "part": "cloud"
+    },
+    {
+      "id": "grad_cloud_5_left",
+      "asset": "member06/grad-cloud.svg",
+      "page": "left",
+      "position": {
+        "left": 0.982,
+        "bottom": 0.65
+      },
+      "scale": 0.018,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 5,
+      "part": "cloud",
+      "window": [
+        0,
+        0.166667
+      ]
+    },
+    {
+      "id": "grad_cloud_5_right",
+      "asset": "member06/grad-cloud.svg",
+      "page": "right",
+      "position": {
+        "left": 0,
+        "bottom": 0.65
+      },
+      "scale": 0.09,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 5,
+      "part": "cloud",
+      "window": [
+        0.166667,
+        0.833333
+      ]
+    },
+    {
+      "id": "grad_skyline_6_left",
+      "asset": "member06/grad-skyline.svg",
+      "page": "left",
+      "position": {
+        "left": 0.09,
+        "bottom": 0.41
+      },
+      "scale": 0.91,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 6,
+      "part": "skyline",
+      "window": [
+        0,
+        0.5
+      ]
+    },
+    {
+      "id": "grad_skyline_6_right",
+      "asset": "member06/grad-skyline.svg",
+      "page": "right",
+      "position": {
+        "left": 0,
+        "bottom": 0.41
+      },
+      "scale": 0.91,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 6,
+      "part": "skyline",
+      "window": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "grad_trees_7_left",
+      "asset": "member06/grad-trees.svg",
+      "page": "left",
+      "position": {
+        "left": 0.094,
+        "bottom": 0.34
+      },
+      "scale": 0.2,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 7,
+      "part": "trees"
+    },
+    {
+      "id": "grad_trees_8_left",
+      "asset": "member06/grad-trees.svg",
+      "page": "left",
+      "position": {
+        "left": 0.808,
+        "bottom": 0.37
+      },
+      "scale": 0.16,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 8,
+      "part": "trees"
+    },
+    {
+      "id": "grad_trees_9_right",
+      "asset": "member06/grad-trees.svg",
+      "page": "right",
+      "position": {
+        "left": 0.7,
+        "bottom": 0.35
+      },
+      "scale": 0.2,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 9,
+      "part": "trees"
+    },
+    {
+      "id": "grad_hall_10_left",
+      "asset": "member06/campus-entrance.webp",
+      "page": "left",
+      "position": {
+        "left": 0.105,
+        "bottom": 0.36
+      },
+      "scale": 0.79,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 10,
+      "part": "hall"
+    },
+    {
+      "id": "grad_trees_11_left",
+      "asset": "member06/grad-trees.svg",
+      "page": "left",
+      "position": {
+        "left": 0.11,
+        "bottom": 0.25
+      },
+      "scale": 0.14,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 11,
+      "part": "trees"
+    },
+    {
+      "id": "grad_trees_12_left",
+      "asset": "member06/grad-trees.svg",
+      "page": "left",
+      "position": {
+        "left": 0.8,
+        "bottom": 0.3
+      },
+      "scale": 0.12,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 12,
+      "part": "trees"
+    },
+    {
+      "id": "grad_flag_13_right",
+      "asset": "member06/grad-flag.svg",
+      "page": "right",
+      "position": {
+        "left": 0.024,
+        "bottom": 0.35
+      },
+      "scale": 0.124,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 13,
+      "part": "flag"
+    },
+    {
+      "id": "grad_flag_14_right",
+      "asset": "member06/grad-flag.svg",
+      "page": "right",
+      "position": {
+        "left": 0.772,
+        "bottom": 0.35
+      },
+      "scale": 0.124,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 14,
+      "part": "flag"
+    },
+    {
+      "id": "grad_backdrop_15_right",
+      "asset": "member06/grad-ceremony.png",
+      "page": "right",
+      "position": {
+        "left": 0.12,
+        "bottom": 0.34
+      },
+      "scale": 0.68,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 15,
+      "part": "backdrop",
+      "crop": [
+        551,
+        36,
+        693,
+        589
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "aspectRatio": 1.38
+    },
+    {
+      "id": "grad_lights_16_right",
+      "asset": "member06/grad-lights.svg",
+      "page": "right",
+      "position": {
+        "left": 0.21,
+        "bottom": 0.6
+      },
+      "scale": 0.5,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 16,
+      "part": "lights"
+    },
+    {
+      "id": "grad_stage",
+      "asset": "member06/grad-stage.svg",
+      "page": "right",
+      "position": {
+        "left": 0.06,
+        "bottom": 0.2
+      },
+      "scale": 0.8,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": "grad_stage",
+      "interactive": true,
+      "z": 17,
+      "part": "stage",
+      "tooltip": "Walk onto the stage"
+    },
+    {
+      "id": "grad_stand_18_right",
+      "asset": "member06/grad-stand.svg",
+      "page": "right",
+      "position": {
+        "left": 0.378,
+        "bottom": 0.24
+      },
+      "scale": 0.164,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 18,
+      "part": "stand"
+    },
+    {
+      "id": "grad_host_19_right",
+      "asset": "member06/grad-ceremony.png",
+      "page": "right",
+      "position": {
+        "left": 0.545,
+        "bottom": 0.275
+      },
+      "scale": 0.23,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 19,
+      "part": "host",
+      "crop": [
+        78,
+        0,
+        470,
+        631
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "mirrorX": true
+    },
+    {
+      "id": "grad_flowers_20_right",
+      "asset": "member06/grad-ceremony.png",
+      "page": "right",
+      "position": {
+        "left": 0.053,
+        "bottom": 0.19
+      },
+      "scale": 0.15,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 20,
+      "part": "flowers",
+      "crop": [
+        0,
+        633,
+        643,
+        621
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "grad_flowers_21_right",
+      "asset": "member06/grad-ceremony.png",
+      "page": "right",
+      "position": {
+        "left": 0.717,
+        "bottom": 0.19
+      },
+      "scale": 0.15,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": null,
+      "interactive": false,
+      "z": 21,
+      "part": "flowers",
+      "crop": [
+        0,
+        633,
+        643,
+        621
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "grad_certificate",
+      "asset": "member06/grad-ceremony.png",
+      "page": "right",
+      "position": {
+        "left": 0.384,
+        "bottom": 0.39
+      },
+      "scale": 0.152,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": "grad_certificate",
+      "interactive": true,
+      "z": 22,
+      "part": "certificate",
+      "tooltip": "Collect your graduation certificate.",
+      "crop": [
+        594,
+        679,
+        657,
+        519
+      ],
+      "sourceSize": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "grad_cap",
+      "asset": "acc_mortarboard.webp",
+      "page": "left",
+      "position": {
+        "left": 0.626,
+        "bottom": 0.18
+      },
+      "scale": 0.188,
+      "rotation": 0,
+      "foldAxis": "bottom-edge",
+      "foldAngleDeg": 89,
+      "delay": 0,
+      "event": "grad_cap",
+      "interactive": true,
+      "z": 24,
+      "part": "cap",
+      "tooltip": "Put on the graduation cap",
+      "aspectRatio": 1.58,
+      "mask": "g6-cap"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Practice with Professor Li · One Day at HKU</title>
+<link rel="icon" href="./assets/images/member06/stamp-business.svg">
+<link rel="stylesheet" href="./styles/member02.css">
+<link rel="stylesheet" href="./styles/member05.css">
+<style>
+body {margin:0;background:#f3e6c9;color:#234b3d}
+main {min-height:100dvh;display:grid;place-items:center}
+</style>
+</head>
+<body>
+<main></main>
+<script type="module">
+import {BusinessSchool} from './src/member05/index.js';
+import {createInitialGameState} from './src/member02/index.js';
+const snapshot=createInitialGameState();
+snapshot.outfit.clothing='hoodie';
+snapshot.outfit.essential='coffee';
+const view=document.querySelector('main');
+BusinessSchool(view,{snapshot,soundOn:false,complete:()=>location.assign('./')});
+const nav=view.querySelector('nav');
+const again=document.createElement('button');
+again.textContent='Retry';
+again.onclick=()=>location.reload();
+nav.append(again);
+const book=document.createElement('button');
+book.textContent='Full game';
+book.onclick=()=>location.assign('./');
+nav.append(book);
+</script>
+</body>
+</html>

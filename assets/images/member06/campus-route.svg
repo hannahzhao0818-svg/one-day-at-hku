@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" viewBox="0 0 1200 675" fill="none">
+<defs>
+ <path id="journey" d="M291 486C180 487 118 403 183 356S404 356 361 216C447 220 439 138 543 168S655 267 740 220Q792 192 838 216C808 334 1086 298 1050 402Q1029 470 905 486"/>
+ <g id="stair"><path fill="#aa8c62" d="M-22 0h44v38h-44z"/><path stroke="#f8e7b9" stroke-width="5" d="M-22 3H22M-22 11H22M-22 19H22M-22 27H22M-22 35H22"/></g>
+</defs>
+<path stroke="#fff1c8" stroke-width="7" opacity=".7" d="M122 433Q145 426 171 440M215 322Q310 266 250 199Q230 171 274 117M958 319Q1040 290 1070 291M808 238Q713 276 715 335T631 397C500 441 518 517 401 503L290 482M1044 534Q1005 531 890 482"/>
+<use href="#stair" transform="translate(706,340)rotate(25)scale(.65)"/><use href="#stair" transform="translate(248,195)rotate(-23)scale(.55)"/>
+<use href="#journey" stroke="#8b633f" opacity=".26" stroke-width="29" transform="translate(1 3)"/>
+<use href="#journey" stroke="#f9ebbe" stroke-width="26"/>
+<use href="#journey" stroke="#895333" stroke-width="5" stroke-linecap="round" stroke-dasharray="9 13"/>
+</svg>

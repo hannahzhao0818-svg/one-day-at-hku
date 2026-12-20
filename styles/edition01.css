@@ -1,0 +1,78 @@
+:root{--font-display:BSFraunces,Georgia,serif;--gold:#e8c177;--cream:#fff2d4;--navy:#203e50;--weave:repeating-linear-gradient(0deg,#ffffff06 0 1px,#00000006 1px 3px),repeating-linear-gradient(90deg,#fff1ba06 0 1px,#0001 1px 3px);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.63' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='.14'/%3E%3C/svg%3E")}
+.book01{background:var(--grain),radial-gradient(ellipse at 50% 47%,#35576a,#233c4c 60%,#132937);height:100svh}
+.book01.is-closed01{background:var(--grain),repeating-linear-gradient(93deg,#8c5b3110 0 1px,transparent 2px 7px),radial-gradient(ellipse at 43% 33%,#faedcd,#ddc398 67%,#b29470)}
+.is-closed01 .masthead01,.is-closed01 .tools01,.is-closed01 .reading01,.is-closed01 .spread01,.is-closed01 .spine01{visibility:hidden}
+.is-opening01 .spread01,.is-opening01 .spine01{visibility:visible}
+.is-closed01 .stage01{padding:0 0 2vh}
+.book01.is-closed01 .volume01{width:min(86vw,137svh,1330px);aspect-ratio:1.67;transform:rotate(-1.8deg);filter:drop-shadow(4px 16px 8px #2c180c55) drop-shadow(13px 34px 25px #3f291848)}
+.is-closed01 .block01{inset:1% .3% -2.1% .5%;height:auto;background:repeating-linear-gradient(0deg,#fbf0d4 0 2px,#c7b18b 2px 3px,#ecdebf 3px 5px);box-shadow:0 5px #183446,0 9px #0f2533;border-radius:9px}
+.is-closed01 .ribbon01{top:101%;height:10%;left:78%;width:3.3%}
+.cover01{container-type:inline-size}
+.front{position:absolute;inset:0;overflow:hidden;border-radius:8px 14px 13px 8px;background:var(--grain),var(--weave),radial-gradient(ellipse at 43% 20%,#2c5063,#1b394d 68%,#102737);color:var(--cream);box-shadow:inset 0 2px 2px #a5c3c68c,inset 0 -4px 2px #0c212f,inset -3px 0 6px #04192d99,0 5px 8px #29180955;backface-visibility:hidden}
+.binding{position:absolute;left:0;top:0;width:4%;height:100%;background:var(--grain),var(--weave),linear-gradient(90deg,#56231b,#af5141 26%,#973e37 65%,#632a25 90%,#a9544a);box-shadow:4px 0 5px #0a182bac,6px 0 1px #ffffff16}
+.binding:after,.binding:before{content:"";position:absolute;left:0;width:100%;top:9%;height:2%;border-block:.16cqw solid #dca55c;background:linear-gradient(transparent 33%,#cf9653 34% 58%,transparent 59%)}.binding:after{top:89%}
+.fillet{position:absolute;inset:5% 3.2% 5% 7%;border:1px solid #eac674b3;outline:.21cqw solid #bb975d;outline-offset:.47cqw;color:var(--gold)}
+.fillet b{position:absolute;font:2cqw Georgia;line-height:1;margin:.42cqw}.fillet b:nth-child(even){right:0}.fillet b:nth-child(n+3){bottom:0}
+.booktitle{position:absolute;width:46%;left:8%;height:86%;top:7%;display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center}
+.imprint{font:700 1.12cqw var(--font-mono);letter-spacing:.22em;color:var(--gold)}
+.booktitle h1{font:700 7.6cqw/.96 var(--font-display);letter-spacing:-.048em;margin:2.1cqw 0 1.4cqw;color:#fff1cd;text-shadow:0 .22cqw #ae8954,0 .45cqw .7cqw #0e2032}.booktitle h1 span{color:#f3c676}
+.sub{font:italic 3cqw Georgia;color:var(--gold)}.fleu{display:flex;width:60%;align-items:center;gap:1.2cqw;color:#e1b868;font:1.5cqw Georgia;margin:1.45cqw 0 1.2cqw}.fleu:before,.fleu:after{content:'';flex:1;height:1px;background:#dfb767a8}
+.booktitle p{font:italic 1.65cqw/1.38 Georgia;margin:0 0 2.3cqw}
+.open-button01{background:#efca83;color:#152f41;font:700 1.6cqw var(--font-display);border-radius:.42cqw;padding:.9em 1.6em;border:1px solid #ffe6af;box-shadow:inset 0 0 0 .22cqw #eac37a,inset 0 0 0 .31cqw #b78e48,0 .32cqw #926732,0 .8cqw 1.4cqw #0d1a2266}
+.open-button01 span{padding-left:1cqw}.resume{font:italic 1.45cqw Georgia;margin-top:1.65cqw;background:none;border:none;color:#ffe3a3;text-decoration:underline;text-underline-offset:.2em}
+.plate{position:absolute;width:36%;height:68%;right:8.8%;top:15%;isolation:isolate}
+.vista{position:absolute;inset:0;border-radius:50% 50% 4px 4px/45% 45% 4px 4px;overflow:hidden;background:var(--grain),linear-gradient(#91b8c5,#f6d9a2 67%);border:.43cqw solid #eed291;outline:1px solid #d5ac61;outline-offset:.54cqw;box-shadow:0 .9cqw 1.4cqw #061d2a80,inset 0 .75cqw 1.2cqw #24324366}
+.vista svg{position:absolute;inset:auto 0 0;width:100%}.orb{position:absolute;top:10%;left:29%;width:23%;aspect-ratio:1;border-radius:50%;background:var(--grain),#ffd477;border:.28cqw solid #ffe8a1;box-shadow:0 .32cqw #ab8346,0 0 0 1.1cqw #fff5b541,0 0 0 2.3cqw #fff8d433}
+.plate img{position:absolute;filter:drop-shadow(.22cqw .46cqw .25cqw #28180e55)}.plate>img{filter:drop-shadow(.1cqw .2cqw #806335) drop-shadow(.4cqw .68cqw .45cqw #1d1b1c82)}
+.plate i{position:absolute;color:#ffda88;font:3cqw Georgia;top:7%;left:-3%}.plate i:nth-last-child(2){left:93%;top:4%}.plate i:last-child{left:87%;top:-1%;font-size:1.8cqw}
+.stage01{padding-top:5vh}.volume01{width:min(90vw,137svh,1550px);filter:drop-shadow(0 26px 20px #071b28a1)}
+.is-open01 .block01{box-shadow:inset 0 -3px #9c8158,0 4px #0d1e2b,0 7px #547081,0 11px #182935;bottom:-2%;left:-.15%;right:-.15%}
+.edition01{display:none}.masthead01{max-width:65%;top:4.4svh;left:5vw}.title01,.storyline01 p{color:#fff1d1;text-shadow:none}.title01{font-size:clamp(23px,min(3.55vw,5.3svh),66px)}.eyebrow01,.storyline01 small,.counter01{color:var(--gold);margin-top:0}.subtitle01{color:#e4dcc7}.tools01{right:5vw;top:4.5vh}
+.tools01 button,.corners01 button{color:var(--cream);background:#19334388;border:1px solid #ddcca773;box-shadow:none}.tools01 button:enabled:hover,.corners01 button:enabled:hover{background:#315668}.tools01 button:disabled{opacity:.5}
+.reading01{bottom:3.25svh;left:5vw;right:5vw;background:none;border-color:#e3c58e73;align-items:center;padding-top:1.8vh}
+.reading01:before{color:var(--gold);background:#213b4b}.prompt01{background:#efc981;color:#1e394a;box-shadow:0 3px #926436;border-radius:.42em;font-weight:700}.prompt01:hover{background:#ffdea6}.dots01 i{background:transparent}.dots01 i.is-current01{background:#eac075}
+.book01[data-page="4"]{background:var(--grain),radial-gradient(ellipse at 60% 80%,#a36750,#344555 51%,#162a40 85%)}
+@media(max-aspect-ratio:1/1){
+.book01.is-closed01 .volume01{width:min(87vw,62vh);aspect-ratio:.69}.booktitle{left:9%;top:9%;height:84%;width:86%;justify-content:start}
+.imprint{font-size:2.4cqw}.booktitle h1{font-size:12.6cqw;margin:3cqw 0}.sub{font-size:5.75cqw}.plate{width:51%;height:38%;top:39%;right:22.5%}.booktitle .fleu,.booktitle p{display:none}.open-button01{position:absolute;bottom:6cqw;font-size:3.7cqw}.resume{font-size:3.2cqw;position:absolute;bottom:0}
+.is-closed01 .binding{width:5%}.fillet{inset:3% 4% 3% 9%}.fillet b{font-size:4cqw}
+}
+/* Use the supplied illustrated atlas as the common binding. */
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) :is(.block01,.ribbon01,.spine01,.crease01){display:none}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) .volume01:before{content:"";position:absolute;left:0;width:100%;top:36%;height:71%;background:url("../assets/images/prologue-atlas.webp") center/100% 100% no-repeat;pointer-events:none}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) .page01{background:none;box-shadow:none}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) .page01:after{opacity:0}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) .leaf01{top:37%;height:48%;border:3px double #cba65e}
+.book01.is-open01 .reading01{background:none}
+.booktitle p{color:var(--cream)}
+.booktitle .again07{position:static;font:italic 1.5cqw Georgia;margin-top:1.3cqw;background:none;border:0;color:#ffe3a3;text-decoration:underline}
+@media(max-aspect-ratio:1/1){
+ .booktitle .again07{position:absolute;bottom:-1cqw;font-size:3.6cqw}
+ .book01.is-open01 .masthead01{top:3.3svh}
+ .book01.is-open01 .eyebrow01{margin-top:9svh}
+ .book01.is-open01 .tools01{top:1.4svh;max-width:95vw}
+ .book01.is-open01 .reading01{bottom:2svh}
+}
+
+/* Full-size spreads have their own paper underneath the moving sheet. */
+.book01.is-open01:is([data-page="4"],[data-page="5"]) .volume01::before {
+  content:"";
+  position:absolute;
+  inset:-1.1% -1.1% -2.8%;
+  border-radius:1.1% / 2%;
+  background:var(--weave),linear-gradient(90deg,#903732,#ba6150 1%,#773227 49%,#56231b 50%,#773227 51%,#ba6150 99%,#903732);
+  box-shadow:inset 0 0 0 2px #edc779,0 4px #4e2721;
+  pointer-events:none;
+  z-index:-2;
+}
+.book01.is-turning01 .volume01 > .spread01:not(.fold-scene01):is([data-scene=graduation],[data-scene=result06]) > :is(.page01,.crease01),
+.book01.is-turning01 .spread01.full-sheet01 > .props01 {visibility:visible}
+.full-sheet01 {isolation:auto;transform-style:flat}
+.full-sheet01 .props01 {overflow:hidden;z-index:1}
+.full-sheet01 .turn-half01 {
+  z-index:3;
+  background:var(--paper-grain),radial-gradient(ellipse at 50% 30%,#fffaf0,#f2e5c8 70%,#e6d4b0);
+  box-shadow:inset 0 0 36px #9b7c4c3d,0 6px 20px #54381544;
+  transform-origin:left center;
+}
+.full-sheet01 .props01--left.turn-half01 {transform-origin:right center}
