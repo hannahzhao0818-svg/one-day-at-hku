@@ -27,10 +27,24 @@ function makeProp(object, scene, onClick, chime) {
   el.style.setProperty('--sway', ((object.delay || 0) % 700) / 700);
   el.style.setProperty('--fold', object.foldAngleDeg + 'deg');
   el.dataset.foldAxis = object.foldAxis;
+  if (object.top != null) Object.assign(el.style,{top:object.top*100+'%',bottom:'auto'});
 
   const body = document.createElement('span');
   body.className = 'prop-body01';
-  if (object.sprite) {
+  if (object.id === 'dressing_rack') {
+    const rail=document.createElement('span');
+    rail.className='garment-rail';
+    for (const name of ['hoodie','shirt','suit']) {
+      const hanger=document.createElement('span');
+      const img=new Image();
+      img.src=ASSET_BASE_PATH+'/prop_'+name+'.webp';
+      img.draggable=false;
+      img.alt='';
+      hanger.append(img);
+      rail.append(hanger);
+    }
+    body.append(rail);
+  } else if (object.sprite) {
     body.style.aspectRatio = object.ratio;
     body.innerHTML = window.libraryProp(object.sprite);
   } else if (object.asset) {
@@ -68,8 +82,8 @@ function makeProp(object, scene, onClick, chime) {
 /** 点击反馈：纸片被按下再回弹，不是淡入淡出 */
 export function feedback(el) {
   if (reduced.matches) return;
-  el.getAnimations().filter(a => a.id === 'press01').forEach(a => a.cancel());
   const body = el.querySelector('.prop-body01') || el;
+  body.getAnimations().filter(a => a.id === 'press01').forEach(a => a.cancel());
   body.animate(
     [{ transform: 'scale(1)' }, { transform: 'scale(.93) rotate(-2.5deg)' }, { transform: 'scale(1)' }],
     { id: 'press01', duration: 340, easing: 'ease-out' }
@@ -107,6 +121,8 @@ export function renderSpread(spread, scene, state, hooks = {}) {
   const props = new Map();
 
   for (const object of scene.objects) {
+    if (object.id==='desk_coffee' && state.outfit?.essential!=='coffee') continue;
+    if (object.id==='desk_laptop' && state.outfit?.essential!=='laptop') continue;
     const el = makeProp(object, { root: hooks.root }, hooks.onClick, hooks.chime);
     (object.page === 'left' ? left : right).append(el);
     props.set(object.id, { el, object });
@@ -128,6 +144,11 @@ export function renderSpread(spread, scene, state, hooks = {}) {
     holder.style.setProperty('--sway', '.2');
     holder.style.setProperty('--fold', '90deg');
     holder.dataset.foldAxis = 'bottom-edge';
+    if (spec.top != null) {
+      holder.style.top = spec.top * 100 + '%';
+      holder.style.bottom = 'auto';
+      if(state.outfit?.essential==='laptop')holder.style.setProperty('--x', (23.6-2.4)/47.6);
+    }
     const body = document.createElement('span');
     body.className = 'prop-body01';
     holder.append(body, Object.assign(document.createElement('span'), { className: 'prop-tab01' }));
@@ -135,8 +156,25 @@ export function renderSpread(spread, scene, state, hooks = {}) {
     hero = createCharacterView(body, {
       assetBasePath: ASSET_BASE_PATH,
       expression: spec.expression || 'base',
-      outfit: state?.outfit || {}
+      outfit: scene.chapter === 0 ? {} : (scene.chapter === 2 || (scene.chapter === 3 && state.outfit?.essential !== 'backpack'))
+        ? {...state.outfit,essential:null} : state?.outfit || {},
+      showShadow: ![2,3].includes(scene.chapter)
     });
+    const mirror=props.get('entrance_mirror')?.el;
+    if (mirror) {
+      const glass=document.createElement('span');
+      glass.className='mirror-glass';
+      glass.setAttribute('aria-hidden','true');
+      mirror.querySelector('.prop-body01').append(glass);
+      const reflection=createCharacterView(glass,{
+        assetBasePath:ASSET_BASE_PATH,expression:spec.expression,outfit:state.outfit,showShadow:false
+      });
+      const actor=hero;
+      hero={...actor,
+        update(patch){actor.update(patch);reflection.update(patch)},
+        destroy(){actor.destroy();reflection.destroy()}
+      };
+    }
     hero.update?.({ tilt: 'idle' });
   }
 

@@ -1,0 +1,386 @@
+/* Shared paper, type and controls for the integrated edition. */
+:root{
+  --linen:repeating-linear-gradient(35deg,#99621b07 0 1px,transparent 1px 4px),
+    radial-gradient(ellipse at 48% 43%,#fffaf0 12%,#f8f0dd 64%,#ebddc1);
+  --pine:#203f38;--rust:#9c402c;
+}
+body,.book01:is(.is-closed01,.is-open01,[data-page]),#room{background:var(--linen)}
+.book01{--sheet:min(92vw,132svh,1540px);--edge:max(4vw,calc(50vw - var(--sheet) / 2 + 1vw))}
+.book01 .front{background:var(--grain),var(--weave),radial-gradient(ellipse at 42% 22%,#365e4e,#193e34 66%,#112f28);box-shadow:inset 0 2px 4px #b4c4977a,inset 0 -6px 8px #11241d99,0 5px 8px #301a0f66}
+.book01.is-closed01 .block01{box-shadow:0 5px #204437,0 9px #122f24}
+.book01.is-open01 .volume01{width:var(--sheet);filter:drop-shadow(0 12px 10px #67441e32)}
+.book01.is-open01 .stage01{padding-top:5svh}
+.book01.is-open01 .masthead01{top:2.3svh;left:var(--edge);max-width:87vw}
+.book01.is-open01 .edition01{display:flex;font:700 clamp(16px,min(2vw,3.1svh),30px) var(--font-display);color:var(--pine)}
+.edition01 span:after{font-size:.91em}
+.book01.is-open01 .eyebrow01,.book01 .storyline01 small,.book01 .counter01{color:var(--rust);font-size:clamp(10px,min(1.08vw,1.77svh),16px)}
+.book01.is-open01 .eyebrow01{display:flex;align-items:center;gap:1em;margin-top:2.5svh}
+.eyebrow01:before{content:"";width:2.8em;height:1px;background:currentColor}
+.book01.is-open01 .title01{font-size:clamp(24px,min(4.12vw,6.55svh),74px);color:var(--pine);line-height:1.08;margin:.14em 0 0}
+.book01.is-open01 .subtitle01{font-size:clamp(13px,min(1.5vw,2.38svh),24px);color:#785638;margin-top:.38em}
+.book01.is-open01 .tools01{top:2.5svh;right:var(--edge);max-width:65vw;gap:6px}
+.book01 .tools01 button,.book01 .corners01 button{background:#fff8e988;color:#254e41;border:1px solid #bba477aa}
+.book01 .tools01 button{font-size:clamp(12px,min(1.08vw,1.9svh),16px);padding:.56em 1.04em}
+.book01 .tools01 button:is(:enabled:hover,[aria-pressed=true]),.book01 .corners01 button:enabled:hover{background:#255243;color:#fff4cf}
+.book01.is-open01 .reading01{
+  left:var(--edge);right:var(--edge);height:13.6svh;bottom:0;padding:1.35svh 0;
+  gap:2vw;align-items:center;border:0;background:linear-gradient(to right,#bf995e 46%,transparent 46% 54%,#bf995e 54%) top/100% 1px no-repeat
+}
+.reading01:before{content:none}
+.book01.is-open01 .storyline01 p{color:#493a2b;font:500 clamp(14px,min(1.46vw,2.27svh),23px)/1.28 var(--font-story);min-height:0}
+.storyline01{max-width:56%}
+.book01 .prompt01{color:#fff4d8;border-radius:999px;background:#234b3d;box-shadow:0 3px #142f25,0 7px 14px #49321d26;font:700 clamp(13px,min(1.27vw,2.12svh),20px) var(--font-ui);padding:.94em 1.5em}
+.book01 .prompt01:enabled:hover{background:#32644d}
+.book01 .dots01 i.is-current01{background:var(--rust)}
+.book01[data-page="0"] .progress01,.book01[data-page="0"] [data-turn=prev]{display:none}
+.book01[data-page="0"] .prompt01{min-width:13em}
+.book01 .pager01{gap:clamp(8px,1vw,18px)}
+.book01[data-page="5"].is-open01 .volume01{width:min(91vw,116svh,1470px)}
+.book01[data-page="5"].is-open01 .stage01{padding-top:10svh}
+.book01[data-page="5"] .title01{font-size:min(4vw,5.2svh)}
+.book01[data-page="5"] .eyebrow01{margin-top:1.4svh}
+.book01[data-page="5"] .subtitle01{display:none}
+.book01[data-page="5"] .block01{box-shadow:inset 0 -3px #ad8550,0 4px #793227,0 8px #511e1a}
+.book01 .reading01:has(.g6-book-actions){height:auto;min-height:12svh}
+
+/* Scenery stays in its original folding layer, including the picked-up book. */
+.spread01:not([data-scene=graduation]) :is(.prop-tab01,.prop-shadow01){display:none}
+.spread01:not([data-scene=graduation]) .is-active01::before{top:-9%;left:77%;font-size:min(2.3vw,3.5svh)}
+.spread01 .is-active01:after{opacity:.55}
+[data-scene=prologue] .hero01{z-index:4}
+[data-prop-id=prologue_book]{transition:left .48s,bottom .48s,width .48s,rotate .48s}
+[data-prop-id=prologue_book].carried{left:54%;bottom:32%;width:12%;rotate:-14deg;pointer-events:none}
+[data-prop-id=prologue_signpost]:disabled{opacity:1}
+[data-prop-id=prologue_sun] img{filter:drop-shadow(0 0 14px #edaf3d66)}
+[data-prop-id=prologue_sun] .prop-body01:after{content:"";position:absolute;inset:-13% -10% 15%;background:radial-gradient(#ffd77955,transparent 68%);z-index:-1}
+@media(prefers-reduced-motion:no-preference){
+  .book01 [data-prop-id=prologue_clouds] img{animation:drift-day 9s ease-in-out infinite alternate}
+  .book01 [data-prop-id=prologue_sun] img{animation:dawn-day 5s ease-in-out infinite alternate;transform-origin:50% 90%}
+  .book01 [data-scene=prologue] .hero01 .prop-body01{animation:breath-day 3.5s ease-in-out infinite}
+  .book01 [data-prop-id=prologue_book].is-active01 img{animation:shine01 1.4s ease-in-out infinite alternate,hover-day 2.6s ease-in-out infinite}
+  .book01 .is-active01 .lib-cutout{animation:shine01 1.55s ease-in-out infinite alternate}
+}
+@keyframes drift-day{from{translate:-7% 0}to{translate:8% -3%}}
+@keyframes dawn-day{to{rotate:3deg;filter:drop-shadow(0 0 22px #eda532aa)}}
+@keyframes breath-day{50%{scale:1.012 .976;rotate:1deg}}
+@keyframes hover-day{50%{translate:0 -6%;rotate:-4deg}}
+/* Two wood floor panels, clipped to the perspective edges of the illustrated atlas. */
+:is([data-scene=library],[data-scene=graduation]) .props01:before{
+  content:"";position:absolute;left:6%;top:41%;width:94%;height:45%;pointer-events:none;
+  clip-path:polygon(10% 0,100% 3%,100% 100%,0 96%);
+  background:linear-gradient(90deg,transparent 90%,#75381245),repeating-linear-gradient(0deg,#713f241f 0 1px,transparent 1px 13%),repeating-linear-gradient(88deg,#ffedbb17 0 1px,transparent 1px 4px),linear-gradient(170deg,#bb8350,#f2d397 60%,#dba96d);
+  box-shadow:inset 0 -6px #b9864a,inset 0 -8px #ffebad,inset -2px 0 #80512d
+}
+:is([data-scene=library],[data-scene=graduation]) .props01--right:before{left:0;scale:-1 1}
+[data-scene=library] .hero01{z-index:1;clip-path:inset(-6% 0 33%);pointer-events:none}
+[data-scene=library] .hero01:before{content:"";position:absolute;left:20%;top:29%;width:60%;height:45%;background:linear-gradient(110deg,#bb5c41,#843b30);border:4px solid #b87d44;border-radius:18% 18% 0 0;box-shadow:0 0 0 1px #774929}
+[data-prop-id=desk]{z-index:2}
+[data-scene=library] .is-hotspot01{z-index:3}
+[data-prop-id=library_librarian] .prop-body01:after{content:"Quiet Please";position:absolute;bottom:-4%;width:131%;left:-16%;padding:.28em;font:700 min(1.25vw,1.87svh) var(--font-display);color:#fff2d4;background:#315847;border:1px solid #ecc886;outline:1px solid #452f21;rotate:-3deg;box-shadow:1px 4px 4px #43271870}
+[data-prop-id=library_lamp] .prop-body01:before{content:"";position:absolute;inset:7% -70% 0;background:radial-gradient(ellipse,#ffd868a8,transparent 68%);opacity:0;transition:opacity .4s}
+.lit07 [data-prop-id=library_lamp] .prop-body01:before{opacity:1}
+[data-prop-id=lectern]{pointer-events:none}
+[data-prop-id=bschool_screen].is-active01:before{left:7%}
+.book01 .prop-body01>.lib-cutout{filter:drop-shadow(1px 2px 1px #68371e66) drop-shadow(2px 4px 3px #432a203c)}
+@media(max-width:1000px),(max-aspect-ratio:1/1){
+ .book01.is-open01 .reading01{height:auto;bottom:1.5svh;gap:10px;padding:1.7svh 0 0}
+ .book01.is-open01 .tools01 button{padding:5px 8px;font-size:11px}
+ .book01 .progress01{display:none}
+ .book01 .prompt01{font-size:12px;padding:.85em 1.1em}
+}
+@media(max-aspect-ratio:1/1){
+ .book01{--sheet:97vw;--edge:4vw}
+ .book01.is-open01 .stage01{padding-top:2svh}
+ .book01.is-open01 .masthead01{top:2.2svh;max-width:94vw}
+ .book01.is-open01 .tools01{max-width:92vw;gap:5px;top:calc(2.2svh + 35px);left:var(--edge);justify-content:flex-start}
+ .book01.is-open01 .tools01 button{font-size:clamp(10px,2.6vw,13px);padding:6px 1.55vw}
+ .book01.is-open01 .eyebrow01{margin-top:clamp(54px,8.4svh,98px)}
+ .book01.is-open01 .title01{font-size:min(7.2vw,5svh)}
+ .book01.is-open01 .subtitle01{font-size:clamp(12px,3.5vw,20px)}
+ .book01.is-open01 .reading01{bottom:3svh;align-items:stretch;flex-direction:column;gap:2svh}
+ .book01.is-open01 .storyline01{max-width:none}
+ .book01.is-open01 .storyline01 p{font-size:clamp(14px,min(4vw,2.1svh),20px)}
+ .book01 .pager01{gap:8px;justify-content:space-between}
+ .book01 .prompt01{font-size:clamp(12px,3.1vw,16px);flex:1;min-height:42px}
+ .book01 .corners01 button{width:34px}
+ .book01.is-open01[data-page="5"] .stage01{padding-top:2vh}
+ .book01.is-open01[data-page="5"] .volume01{width:94vw}
+ [data-prop-id=library_librarian] .prop-body01:after{font-size:1.6vw}
+ .book01 .reading01:has(.g6-book-actions){justify-content:center}
+ .book01.is-open01 .spread01:not(.fold-scene01) .is-hotspot01:before{font-size:14px}
+}
+@media(max-aspect-ratio:1/1) and (min-aspect-ratio:3/4){
+ .book01.is-open01 .tools01{left:auto;top:2.5svh;max-width:63vw}
+ .book01.is-open01 .eyebrow01{margin-top:2svh}
+ .book01.is-open01 .title01{font-size:4.5svh}
+ .book01.is-open01 .stage01{padding-top:0}
+ .book01.is-open01 .reading01{gap:1vh;bottom:1.5svh}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .book01{--sheet:min(91vw,118svh)}
+ .book01.is-open01 .edition01,.book01.is-open01 .subtitle01,.book01 .progress01{display:none}
+ .book01.is-open01 .eyebrow01{margin:0;font-size:9px}
+ .book01.is-open01 .title01{font-size:4.8svh}
+ .book01.is-open01 .tools01{max-width:51vw;gap:3px}
+ .book01.is-open01 .tools01 button{padding:4px 6px;font-size:10px}
+ .book01.is-open01 .reading01{height:auto;bottom:1svh;flex-direction:row;gap:6px;padding-top:1.2svh}
+ .book01.is-open01 .storyline01 p{font-size:clamp(11px,2.55svh,14px);line-height:1.18}
+ .book01 .prompt01{padding:7px 10px;font-size:11px}
+ .book01 .corners01 button{width:26px}
+ .book01.is-open01[data-page="5"] .volume01{width:112svh}
+ .book01.is-open01[data-page="5"] .stage01{padding-top:1svh}
+ .book01 .tools01 button[data-tool=reset-view]{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .book01 .prop01,.book01 .prop-body01,.book01 .prop01:after,.book01 .prop01:before{transition:none;animation:none}
+}
+.dress-sound{display:block;margin:0 4vw 0 auto;background:#fff8e7;color:#234b3d;padding:6px 14px;border-radius:25px;border:1px solid #cbb693;cursor:pointer;font:700 13px G6UI,sans-serif}
+.library .lib-hud .lib-sound{top:5%;right:37%;border-radius:5cqw;background:#234b3d;color:#fff3d5;font-size:0;width:3.7cqw;height:3.7cqw;outline:1px solid #f4d398}
+.library .lib-hud .lib-sound:before{content:'♫';font:bold 1.85cqw Georgia}
+.library .lib-hud .lib-sound[aria-pressed=false]:before{text-decoration:line-through;opacity:.7}
+@container (aspect-ratio < 1){
+ .library .lib-hud .lib-sound{width:10cqw;height:10cqw;top:13%;left:6%}
+ .library .lib-hud .lib-sound:before{font-size:5cqw}
+ .library .lib-hud .map07{top:13%;right:16%;height:10cqw;width:16cqw;font-size:3.5cqw}
+}
+@container (aspect-ratio >= 1){
+ .library .lib-hud .map07{top:5%;right:30%;height:3.7cqw;width:6cqw;font-size:1.4cqw}
+}
+/* The facade meets along the book spine; keep the two halves still. */
+[data-scene=business_school] :is([data-prop-id=hall_west],[data-prop-id=hall_east]) .prop-body01{overflow:hidden;animation:none}
+[data-scene=business_school] [data-prop-id^=hall_] img{width:200%;max-width:none;filter:none}
+[data-prop-id=hall_east] img{margin-left:-100%}
+[data-scene=business_school] [data-prop-id=bschool_professor] img{scale:-1 1}
+[data-scene=business_school] [data-prop-id=bschool_professor]:hover img{scale:-1.04 1.04}
+[data-scene=business_school] .hero01{z-index:1}
+[data-prop-id=front_desk]{z-index:2}
+[data-prop-id=bschool_textbook],[data-prop-id^=desk_]{z-index:3}
+[data-prop-id=bschool_screen] .prop-body01:after{content:"Marketing";position:absolute;top:10%;left:0;width:100%;font:700 min(1.77vw,2.58vh) var(--font-display);color:#244536;text-align:center}
+[data-scene=business_school] [data-prop-id=bschool_professor].is-active01:before{
+  content:'Prof. LI Xi';position:absolute;top:auto;left:2%;bottom:104%;width:96%;padding:.3em 0;
+  background:#88382c;color:#fff5d7;border-radius:2em;font:700 min(1.1vw,1.6svh) var(--font-display);text-shadow:none;box-shadow:0 2px 4px #5e341a44
+}
+[data-scene=business_school] [data-prop-id=bschool_professor] .prop-body01:before{content:'';position:absolute;left:45%;top:-5%;border:solid transparent .5vw;border-top-color:#88382c}
+[data-scene=business_school] .is-active01:after{inset:-5%;opacity:.27}
+[data-scene=business_school] [data-prop-id=bschool_classmate] .prop-body01{z-index:auto}
+.book01[data-page="3"] .title01{font-size:min(3.72vw,5.85svh)}
+.book01[data-page="4"] .title01{font-size:min(4vw,6.2svh)}
+.book01.is-open01[data-page="4"] .volume01{width:var(--sheet)}
+.book01.is-open01[data-page="4"] .stage01{padding-top:5svh}
+@media(max-aspect-ratio:1/1){
+ .book01.is-open01:is([data-page="3"],[data-page="4"]) .title01{font-size:min(6.4vw,5svh)}
+ .book01.is-open01 .spread01 [data-prop-id=bschool_professor].is-active01:before{font-size:1.7vw}
+ .book01.is-open01 .spread01 [data-prop-id=bschool_screen] .prop-body01:after{font-size:1.9vw}
+}
+@media(max-aspect-ratio:3/4){
+ .book01.is-open01:not([data-page="5"]) .reading01{bottom:auto;top:calc(50svh + 30vw);padding-top:2.5svh}
+ .book01.is-open01 .masthead01{top:4svh}
+ .book01.is-open01 .tools01{top:calc(4svh + 36px)}
+ .book01.is-open01 .eyebrow01{margin-top:11svh}
+ .book01.is-open01 .title01{margin-top:.38em}
+ .book01.is-open01 .subtitle01{margin-top:.8em}
+ .book01.is-open01 .storyline01 p{font-size:clamp(15px,4.45vw,21px)}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .book01.is-open01 .title01{font-size:4.7svh}
+}
+
+/* Keep the artwork grouped by leaf during a turn. */
+.book01.is-closed01 :is(.spread01,.spine01){display:none}
+.book01.is-opening01 .cover01{display:block;transform-origin:left center;backface-visibility:visible}
+.book01.is-opening01 .volume01{transition:none}
+.book01.is-turning01 .spread01.live-fold01{isolation:auto;transform-style:flat}
+.book01.is-turning01 .spread01.live-fold01 > .props01{visibility:visible;isolation:isolate}
+.live-fold01 .hinged01{z-index:5;transform-origin:left center;will-change:transform}
+.live-fold01 .hinged01.props01--left{transform-origin:right center}
+/* Exact half-atlases, including the binding. No separate flying rectangle. */
+.book01.is-opening01 .volume01{transform-origin:50% 65%}
+.book01.is-opening01 .volume01::before,.book01.is-turning01[data-page="5"] .volume01::before{display:none}
+.live-fold01 .props01{isolation:isolate}
+.is-opening01 .live-fold01 .props01::after,.live-fold01:not([data-scene=result06]) .hinged01::after,.previous-book01::before{
+ content:"";position:absolute;inset:36% 0 auto;height:71%;z-index:-2;pointer-events:none;
+ background:url('../assets/images/prologue-atlas.webp') left center/200% 100% no-repeat
+}
+.is-opening01 .live-fold01 .props01--right::after,.live-fold01 .hinged01.props01--right::after{background-position:right center}
+.previous-book01::before{background-size:100% 100%}
+.live-fold01 .props01:before{z-index:-1}
+.leaf-shade01{position:absolute;inset:40% 5% 12% 0;background:linear-gradient(90deg,#64351866,transparent 40%,#fff5cb6b);clip-path:polygon(0 4%,90% 0,100% 96%,0 100%);pointer-events:none;z-index:70}
+.props01--left .leaf-shade01{inset:40% 0 12% 5%;scale:-1 1}
+.live-fold01[data-scene=result06] .leaf-shade01{inset:0;clip-path:none}
+.live-fold01[data-scene=result06] .props01 > .page01{left:0;width:100%;z-index:-1}
+.previous-book01{position:absolute;inset:0;z-index:-3}
+.book01.is-turning01[data-page="5"] .spread01[data-scene=graduation]{z-index:1}
+.book01.is-turning01 [data-scene=result06] .hinged01{z-index:6}
+.book01.is-turning01[data-page="5"] .crease01{display:none}
+
+/* Street and entrance dioramas */
+:is([data-scene=prologue],[data-scene=campus_entrance]) .hero01{z-index:4}
+[data-prop-id=prologue_book].carried{left:53%;bottom:29%;width:14%;z-index:6}
+[data-prop-id=prologue_signpost]{z-index:3}
+[data-prop-id=prologue_gate] img,[data-prop-id=prologue_street] img,[data-prop-id=ch01_hku_building] img{filter:drop-shadow(1px 1px #fff4d5) drop-shadow(2px 5px 3px #532a1559)}
+[data-prop-id=prologue_book]:not(.carried):before{font-size:clamp(14px,2.6vw,40px)}
+[data-prop-id=ch01_coffee],[data-prop-id=ch01_textbook],[data-prop-id=entrance_backpack]{z-index:3}
+[data-prop-id=entrance_mirror] .prop-body01:after,
+:is([data-prop-id=campus_lamp],[data-prop-id=lane_light],[data-prop-id=tram]) .prop-body01:after{
+  content:"";position:absolute;aspect-ratio:1;width:54%;top:19%;left:58%;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(#fffde0,#ffd97e6b 35%,transparent 70%);pointer-events:none
+}
+[data-prop-id=tram] .prop-body01:after{left:85%;top:79%;width:24%}
+[data-prop-id=entrance_mirror] .prop-body01:after{width:21%;left:56%;top:29%;background:#fff7d1;clip-path:polygon(50% 0,59% 40%,100% 50%,59% 59%,50% 100%,42% 59%,0 50%,42% 40%)}
+[data-prop-id=dressing_rack] .prop-body01:after{content:'Wardrobe';position:absolute;left:24%;width:52%;bottom:9%;padding:.24em 0;color:#fff1d3;background:#28543f;outline:1px solid #6c3619;border:1px solid #efcd87;box-shadow:1px 3px 4px #532c13a3;font:700 min(1.27vw,1.88svh) var(--font-display)}
+[data-prop-id^=campus_] img,[data-prop-id=tram] img,[data-prop-id=garden_seat] img,[data-prop-id=orchids] img,[data-prop-id=street_flowers] img{filter:drop-shadow(1px 2px 1px #562f1878) drop-shadow(2px 5px 4px #3d25174f)}
+@media(prefers-reduced-motion:no-preference){
+ :is([data-prop-id=campus_lamp],[data-prop-id=lane_light],[data-prop-id=tram],[data-prop-id=entrance_mirror]) .prop-body01:after{animation:lamp-pulse 2.1s ease-in-out infinite alternate}
+
+ .book01 .is-hotspot01:enabled .prop-body01{transition:translate .32s ease}
+ .book01 .is-hotspot01:enabled:is(:hover,:focus-visible) .prop-body01{translate:0 -3%}
+}
+@keyframes lamp-pulse{from{opacity:.52;scale:.8}to{opacity:1;scale:1.2}}
+
+/* The fitting room uses the paper scenery and the same brass edges as the book. */
+#room[data-n="1"]{--hku-navy:#21473b;--hku-navy-dark:#153931;--hku-sandstone:#d1b47e;--hku-ink:#423523;background:var(--linen)}
+#room .nl-dressing-header{align-items:center}
+#room .nl-eyebrow{font-weight:700}
+#room .nl-title{color:var(--pine);letter-spacing:-.025em}
+#room .nl-btn{border-radius:50px;font:700 15px var(--font-ui);padding:11px 18px}
+#room :is(.nl-btn-ghost,.nl-btn-primary){background:#234b3d;color:#fff6dc;border:1px solid #deb470;box-shadow:0 3px #17342b,0 5px 9px #623f2029}
+#room .nl-btn-ghost:hover,#room .nl-btn-primary:hover{background:#356451}
+#room :is(.nl-controls-pane,.nl-preview-card,.nl-student-card){
+  background:var(--paper-grain),linear-gradient(115deg,#fff9e9,#f4e4c1);
+  border:1px solid #ba8d4b;outline:1px solid #cb9a55;outline-offset:-6px;
+  box-shadow:0 2px #fff5d4,0 5px #a47b46,1px 10px 17px #754a1b30
+}
+#room .nl-preview-stage-wrap{overflow:hidden;isolation:isolate;border:1px solid #bea265;
+ background:linear-gradient(transparent 78%,#a37440 78.4%,#edcc92 79.5%,#b78143 102%),url('../assets/images/prologue-clouds.webp') 80% 14%/42% auto no-repeat,linear-gradient(#d3dfcc,#fff7d5 58%,#c5c88e 58%,#8d9b5d)}
+#room .nl-preview-stage-wrap:before,#room .nl-preview-stage-wrap:after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none}
+#room .nl-preview-stage-wrap:before{
+ background:url('../assets/images/prologue-lamp.png') -5% 70%/27% auto no-repeat,url('../assets/images/prologue-bench.png') 104% 86%/35% auto no-repeat,url('../assets/images/prologue-gate.webp') 103% 32%/50% auto no-repeat,url('../assets/images/prologue-hills.webp') left center/59% auto no-repeat;
+ filter:drop-shadow(1px 3px 2px #693a2540)}
+#room .nl-preview-stage-wrap:after{background:url('../assets/images/prologue-flowers.png') -4% 90%/28% auto no-repeat,radial-gradient(ellipse 33% 6% at 50% 91%,#73451a55,transparent);box-shadow:inset 0 0 25px #74522a58}
+#room .nl-stat-chip{background:linear-gradient(130deg,#345949,#1f4037);border-color:#d0a663;color:#fff6d6}
+#room .nl-item-card{background:#fffaf0;border:1px solid #d5bd8c;box-shadow:0 2px 3px #714a2221}
+#room .nl-item-thumb{background:radial-gradient(#fff8d8,#edd198);border:1px solid #be904d}
+#room .nl-item-thumb img{filter:drop-shadow(1px 3px 2px #54311155);transition:scale .22s}
+#room .nl-item-card:hover img{scale:1.1}
+#room .nl-item-name{font:700 17px var(--font-display);color:var(--pine)}
+#room .nl-item-card.is-selected{background:#fff1c8;box-shadow:0 0 0 2px #b68337}
+#room .nl-item-card.is-selected .nl-item-name:before{content:'✓ ';color:var(--rust)}
+#room .nl-quote-box{font-style:italic;color:#6f4928}
+#room .nl-tab-btn.is-active{background:#234b3d;border-color:#c1934a}
+
+.live-fold01 .prop01{will-change:transform,opacity}
+.live-fold01 .prop01 *, .live-fold01 .prop01::before,.live-fold01 .prop01::after,
+.live-fold01 .prop-body01::after{animation-play-state:paused!important;transition:none!important}
+.book01 [data-prop-id=entrance_backpack].is-active01:before{left:1%;top:0}
+
+.book01 .live-fold01 .prop-body01{translate:none!important}
+.book01.is-opening01 .stage01{perspective:max(2200px,230vw)}
+.mirror-glass{position:absolute;inset:16% 36.5% 17% 33%;border-radius:50% / 19%;overflow:hidden;scale:-1 1;opacity:.76;box-shadow:inset 0 0 10px #40535688}
+.mirror-glass .nl-character-stage{position:absolute;inset:auto auto -7% -41%;width:182%;height:auto}
+.mirror-glass:after{content:'';position:absolute;inset:0;background:linear-gradient(40deg,transparent 40%,#fff5 41% 45%,transparent 46% 49%,#fffb 50% 51%,transparent 52%)}
+[data-prop-id=entrance_mirror]:hover .mirror-glass{opacity:1}
+[data-prop-id=entrance_mirror].is-hotspot01:enabled:hover .prop-body01>img{scale:1}
+[data-prop-id=dressing_rack] .prop-body01{aspect-ratio:1}
+.garment-rail {
+ position:absolute;inset:13% 7% 9%;display:flex;align-items:flex-start;padding-inline:4%;box-sizing:border-box;
+ background:linear-gradient(#53351c,#bc7538 4%,#fcdb8e 5%,#915926 8%,transparent 8% 80%,#af672a 81%,#fbce79 83%,#683314 85%,#af6328 97%,#562808),
+ repeating-linear-gradient(90deg,#6439120d 0 1px,transparent 2px 5px),linear-gradient(90deg,#79401e,#ecb45d 3%,#885022 6%,#e4b871 6%,#f9eac0 51%,#d69b54 94%,#713c16 94%,#e8b264 98%,#684225);
+ box-shadow:1px 3px 5px #51351e80;filter:drop-shadow(0 0 4px #f4c45f)
+}
+.garment-rail:before{content:'✦';color:#ffdd8d;font-size:min(1.3vw,2svh);position:absolute;inset:-7% -4% auto;height:11%;background:linear-gradient(#ce8b36,#f9cc7e 16%,#703913 35%,#aa6a2b 89%,#65330c);border-radius:14% 14% 0 0;box-shadow:0 3px 3px #4e2e1644}
+.garment-rail span{position:relative;top:7%;width:33.33%;height:64%;transform-origin:center top;filter:drop-shadow(1px 2px 1px #4e2d1c66)}
+.garment-rail span:before{content:'';position:absolute;inset:0 18% 66%;background:#935123;clip-path:polygon(46% 0,55% 0,55% 39%,100% 78%,98% 91%,50% 51%,2% 91%,0 78%,46% 39%)}
+.garment-rail img{position:absolute;left:-13%;top:17%;width:126%;height:85%;object-fit:contain}
+@media(prefers-reduced-motion:no-preference){
+ [data-prop-id=dressing_rack]:hover .garment-rail span{animation:swivel-garment .85s ease-in-out}
+ .garment-rail span:nth-child(2){animation-delay:.09s!important}
+ .garment-rail span:nth-child(3){animation-delay:.18s!important}
+}
+@keyframes swivel-garment{25%{rotate:6deg}65%{rotate:-4deg}}
+
+/* Carved cornice and brass rail. Keep the hangers at their true proportions. */
+.garment-rail:after{
+ content:"";position:absolute;inset:-23% 8% auto;height:18%;
+ background:radial-gradient(circle at 50% 63%,#ffdfa0 0 4%,#b66e30 5% 7%,#fbd383 8% 10%,transparent 11%),
+ linear-gradient(#b57535,#fae0a7 19%,#c2833a 27%,#6c3211 86%,#ffd087 90%);
+ clip-path:polygon(0 100%,4% 78%,24% 70%,40% 19%,50% 0,60% 19%,76% 70%,96% 78%,100% 100%)
+}
+.garment-rail{border:1px solid #723811;box-shadow:inset 0 0 0 2px #ecbe76,inset 0 0 14px #62320e70,1px 4px 7px #4330166b}
+.garment-rail span:after{content:"";position:absolute;inset:0 0 auto;height:3%;background:linear-gradient(#693810,#ffd885,#78401d)}
+[data-prop-id=dressing_rack] .prop-body01:after{border-radius:4px;letter-spacing:.03em}
+[data-prop-id=entrance_mirror] .prop-body01{filter:drop-shadow(2px 4px 2px #4d32173b)}
+.book01 [data-prop-id=entrance_mirror].is-active01:before{left:66%;top:4%}
+.book01 [data-prop-id=dressing_rack].is-active01:before{left:77%;top:0}
+.book01 [data-prop-id=entrance_backpack].is-active01:before{left:-9%}
+.book01 [data-prop-id=entrance_backpack].is-active01:after{inset:3%}
+.book01 :is([data-prop-id=prologue_book],[data-prop-id=prologue_signpost]){touch-action:none}
+[data-scene=prologue] .hero01.catch03{filter:drop-shadow(0 0 8px #ffe371) brightness(1.07)}
+:is([data-prop-id=tram],[data-prop-id=entrance_backpack],[data-prop-id=dressing_rack],[data-prop-id=garden_seat],[data-prop-id=campus_bench],[data-prop-id=ch01_hku_building]) .prop-body01:before{
+ content:"";position:absolute;bottom:-2%;left:4%;width:92%;height:12%;z-index:-1;background:radial-gradient(ellipse,#53290770,transparent 72%);pointer-events:none
+}
+[data-prop-id=ch01_hku_building] .prop-body01:before{bottom:4%}
+[data-prop-id=dressing_rack] .prop-body01:before{bottom:2%}
+.book01 :is([data-prop-id=prologue_street],[data-prop-id=prologue_hills],[data-prop-id=prologue_gate],[data-prop-id=campus_hills],[data-prop-id=ch01_hku_building],[data-prop-id=dressing_table],[data-prop-id=ch01_coffee],[data-prop-id=ch01_textbook],[data-prop-id=dressing_plant],[data-prop-id=dressing_rack]) .prop-body01{animation:none}
+@media(prefers-reduced-motion:no-preference){
+ [data-prop-id=tram] .prop-body01{animation:tram-day 7s ease-in-out infinite alternate}
+ @keyframes tram-day{0%,18%{translate:-3% 0}78%,100%{translate:3% -1%}}
+ .mirror-glass:after{transition:translate .55s}
+ [data-prop-id=entrance_mirror]:is(:hover,:focus-visible) .mirror-glass:after{translate:0 -28%}
+ [data-prop-id=dressing_rack]:focus-visible .garment-rail span{animation:swivel-garment .85s ease-in-out}
+ .book01 .is-hotspot01:enabled:active .prop-body01{translate:0 1%}
+}
+
+/* Leave the whole width available to the header on short landscape screens. */
+@media(max-height:620px) and (orientation:landscape){
+ .book01{--edge:4vw}
+ .book01.is-open01 .masthead01{max-width:50vw}
+ .book01.is-open01 .tools01{max-width:45vw}
+ .book01.is-open01 .tools01 button{padding:6px 8px}
+ .book01.is-open01 .storyline01 small{display:none}
+ .book01.is-open01 .title01{font-size:min(4.8svh,3.4vw)}
+ .book01.is-open01 .reading01{bottom:2svh}
+}
+@media(max-width:670px) and (orientation:landscape){
+ .book01.is-open01 .tools01 button{padding:5px}
+ .book01.is-open01 .tools01{max-width:47vw}
+ .book01.is-open01 .masthead01{max-width:44vw}
+ .book01.is-open01 .title01{font-size:min(4.55svh,3.12vw)}
+}
+
+/* Keep the mirror visible while browsing outfit options on a phone. */
+@media(max-width:600px) and (min-height:640px){
+ #room .nl-dressing-grid{gap:12px;align-items:start}
+ #room .nl-preview-pane{position:sticky;top:0;z-index:3;background:#f8eed9;padding-block:5px;gap:7px;border-radius:12px}
+ #room .nl-preview-card{display:grid;grid-template-columns:48% 1fr;align-items:center;gap:6px;padding:10px}
+ #room .nl-preview-stage-wrap{grid-row:1/3;height:clamp(118px,18svh,165px);padding:0}
+ #room .nl-preview-character-mount{width:min(100%,18svh);height:auto;aspect-ratio:1}
+ #room .nl-preview-badge-row{display:none}
+ #room .nl-quote-box{font-size:13px;line-height:1.25;padding:5px}
+ #room .nl-equipped-bar{font-size:11px;gap:3px}
+ #room .nl-stats-strip{grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+ #room .nl-stat-chip{padding:5px 0}
+ #room .nl-stat-name{font-size:clamp(7px,2vw,10px);letter-spacing:0}
+ #room .nl-stat-val{font-size:14px}
+ #room .nl-controls-pane{padding:12px;gap:9px}
+ #room .nl-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #room .nl-tab-btn{padding:9px 2px;text-align:center}
+ #room .nl-tab-title{font-size:clamp(10px,3.1vw,14px)}
+ #room .nl-tab-sub{display:none}
+ #room .nl-item-card{grid-template-columns:48px 1fr;gap:7px;scroll-margin-top:34svh}
+ #room .nl-item-thumb{width:48px;height:48px}
+ #room .nl-item-name{font-size:15px}
+ #room .nl-item-desc{font-size:13px}
+ #room :is(.nl-text-input,.nl-tab-btn){scroll-margin-top:34svh}
+}
+
+.book01 .edition01{width:fit-content}
+@media(max-width:365px) and (orientation:portrait){
+ .book01.is-open01 .tools01{gap:3px;flex-wrap:nowrap}
+ .book01.is-open01 .tools01 button{padding:7px 3px;white-space:nowrap}
+ .book01.is-open01 .eyebrow01{margin-top:clamp(60px,10svh,84px)}
+}
+
+/* Library canvas is 3:4.55. Keep the hint inside a portrait tablet. */
+@media(orientation:portrait){
+ #room .lib-room:not(.lib-spread) .library{width:min(100%,65.9svh)}
+}

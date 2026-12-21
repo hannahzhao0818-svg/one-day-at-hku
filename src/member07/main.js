@@ -1,5 +1,5 @@
 import {createPopUpBook,resolveHotspot} from '../member01/index.js';
-import {chime,toggleSound,isSoundOn} from '../member01/audio.js';
+import {chime,startSound,toggleSound,isSoundOn} from '../member01/audio.js';
 import {createCharacterView,mountDressingRoom,renderStudentIDCard,handleCh01Hotspot} from '../member02/index.js';
 import {bindPrologue} from '../member03/prologue.js';
 import {inspect} from '../member03/details.js';
@@ -87,15 +87,25 @@ function finish(result){
 function dress(slot){
   if(inside)return;
   openRoom(1);
+  const mount=document.createElement('div');
+  room.append(mount);
+  function soundControl(){
+    const b=button(room,'',()=>{book.chrome.setSound(toggleSound());sync()});
+    function sync(){
+      b.textContent=isSoundOn()?'♫ Sound on':'♪ Sound off';
+      b.setAttribute('aria-pressed',String(isSoundOn()));
+    }
+    b.className='dress-sound';room.prepend(b);sync();
+  }
   if(done(1)){
-    active=renderStudentIDCard(room,{state:snapshot(),alreadySettled:true,
+    active=renderStudentIDCard(mount,{state:snapshot(),alreadySettled:true,
       onContinueToMap(){closeRoom();map()}});
-    return;
+    soundControl();return;
   }
   // The ID is a preview until the player leaves the dressing room. Adjusting
   // the outfit always recalculates from the same pre-entry stats.
   const entry=snapshot();
-  active=mountDressingRoom(room,{
+  active=mountDressingRoom(mount,{
     adapter:{getState:()=>structuredClone(entry)},editFromSnapshot:true,
     onBackToBook:closeRoom,
     onCommitState(){chime([523,659,784]);window.scrollTo(0,0)},
@@ -105,6 +115,7 @@ function dress(slot){
       commit(next);closeRoom();map();
     }
   });
+  soundControl();
   if(slot)room.querySelector('[data-tab="'+slot+'"]')?.click();
 }
 function library(){
@@ -119,7 +130,10 @@ function library(){
     createCharacterView,complete:finish,retry(){chapter.start()}
   });
   active=chapter;
-  if(isSoundOn())$('.lib-sound').click();
+  const audio=room.querySelector('.lib-sound');
+  if(isSoundOn())audio.click();
+  audio.addEventListener('click',()=>book.chrome.setSound(toggleSound()));
+  room.querySelector('.lib-hud').append(audio);
   button($('.lib-hud'),'Map',map).className='map07';
   chapter.start();
 }
@@ -271,6 +285,7 @@ async function turn(n){
   $('[data-turn=next]').onclick=null;
   $('[data-turn=next]').hidden=false;
   $('.spread01').classList.remove('lit07');
+  delete $('.storyline01 p').dataset.speaker;
   const dest=n===4&&done(4)?5:n;
   if(dest===4){
     book.setPrompt('Opening Graduation Hall…');
@@ -303,6 +318,10 @@ async function init(){
   inspector.className='story03 inspect-host07';
   book.root.append(inspector);
   book.onPrompt(mainAction);
+  // Start within the player's first gesture, including resumed reports.
+  document.addEventListener('click',event=>{
+    if(!event.target.closest('[data-tool=sound]'))book.chrome.setSound(startSound());
+  },{once:true,capture:true});
   $('.backpack01').onclose=pause;
   const newDay=()=>{restart.returnValue='keep';restart.showModal();pause()};
   button($('.tools01'),'Restart',newDay);

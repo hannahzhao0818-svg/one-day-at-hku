@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 178">
+ <defs>
+  <linearGradient id="hide" x2=".8" y2="1">
+   <stop stop-color="#df9d54"/><stop offset=".48" stop-color="#a6582c"/><stop offset=".9" stop-color="#73331b"/><stop offset="1" stop-color="#512311"/>
+  </linearGradient>
+  <linearGradient id="cloth" x2=".15" y2="1">
+   <stop stop-color="#477363"/><stop offset=".48" stop-color="#274d43"/><stop offset="1" stop-color="#10322d"/>
+  </linearGradient>
+  <linearGradient id="brass" x2="0" y2="1">
+   <stop stop-color="#ffe3a1"/><stop offset=".55" stop-color="#e9b762"/><stop offset="1" stop-color="#b37726"/>
+  </linearGradient>
+  <g id="strap">
+   <rect x="41" y="36" width="12" height="68" rx="5" fill="url(#hide)" stroke="#573018" stroke-width="2"/>
+   <path d="M45 42v55" stroke="#f3bd79" stroke-dasharray="3 3"/>
+   <rect x="38" y="77" width="18" height="14" rx="3" fill="none" stroke="url(#brass)" stroke-width="4"/>
+   <circle cx="47" cy="95" r="2.4" fill="#ffdb8c"/>
+  </g>
+ </defs>
+ <path d="M52 32Q51 1 86 9Q104 9 107 32" fill="none" stroke="#784023" stroke-width="11"/>
+ <path d="M52 30Q52 2 85 6Q104 8 106 31" fill="none" stroke="#e5a65f" stroke-width="3"/>
+ <g stroke="#ffefc9" stroke-width="5" stroke-linejoin="round">
+  <path fill="url(#cloth)" d="M18 92L21 55Q22 25 52 22H108Q140 25 140 60L142 92Q155 94 153 112L149 148Q149 167 127 169H31Q7 166 7 148L6 107Q6 96 18 92Z"/>
+  <path fill="url(#hide)" d="M19 56Q19 21 51 21H105Q141 21 141 56L137 80Q80 103 22 80Z"/>
+ </g>
+ <path d="M26 58Q26 30 53 30H103Q133 30 133 58L131 75Q80 95 29 75Z" fill="none" stroke="#f9c17a" stroke-width="2" stroke-dasharray="4 3"/>
+ <rect x="30" y="107" width="101" height="50" rx="13" fill="url(#hide)" stroke="#512512" stroke-width="3"/>
+ <path d="M39 120H122M13 106H23M137 106H148" fill="none" stroke="url(#brass)" stroke-width="5"/>
+ <path d="M109 120v13" stroke="#ffdf91" stroke-width="5" stroke-linecap="round"/>
+ <use href="#strap"/><use href="#strap" x="65"/>
+ <path d="M65 49H95V61Q94 73 80 79Q66 73 65 61Z" fill="url(#cloth)" stroke="url(#brass)" stroke-width="3"/>
+ <path fill="#ffdc89" d="M80 52L84 60L91 62L83 65L80 73L77 65L69 62L77 59Z"/>
+</svg>

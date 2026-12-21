@@ -10,7 +10,7 @@ import { SCENE_MANIFEST, SCENE_BY_CHAPTER, ASSET_BASE_PATH } from './scene-manif
 import { createEventBridge } from './events.js';
 import { createChrome } from './toolbar.js';
 import { renderSpread, setActiveHotspots, updateHero } from './spread.js';
-import { turnPage } from './turn.js';
+import { turnPage, openCover } from './turn.js';
 import { chime } from './audio.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -106,46 +106,44 @@ export function createPopUpBook(container, options = {}) {
     setActiveHotspots(spread, activeIdsFor(scene));
   }
 
-  /** 一次性立起纸艺结构；cancel 后回到 CSS 静态终态，绝不重复播放 */
-  function raiseProps() {
-    if (reduced.matches) return Promise.resolve();
-    const animations = [];
-    for (const el of spread.querySelectorAll('.prop01')) {
-      const delay = parseFloat(el.style.getPropertyValue('--delay')) || 0;
-      animations.push(el.animate(
-        [{ transform: 'rotateX(-86deg) scaleY(.62)', opacity: 0 },
-         { transform: 'none', opacity: 1 }],
-        { duration: 620, delay, easing: 'cubic-bezier(.2,.7,.25,1)', fill: 'backwards' }
-      ));
+  // Fetch ahead, including CSS sprite sheets and the clothes on the rail.
+  // Never hold the page indefinitely if an image is slow or unavailable.
+  const warming=new Map();
+  function warmUp(n) {
+    const scene=byChapter.get(n);
+    if (!scene) return;
+    if(warming.has(n))return warming.get(n);
+    const files=new Set(['prologue-atlas.webp']);
+    for (const item of scene.objects) {
+      if(item.id==='dressing_rack'){
+        for(const name of ['hoodie','shirt','suit'])files.add('prop_'+name+'.webp');
+      }else if(item.asset)files.add(item.asset);
+      if(item.sprite){
+        files.add('library-furniture.webp');
+        files.add('library-props.webp');
+      }
     }
-    return Promise.all(animations.map(a => a.finished))
-      .then(() => animations.forEach(a => a.cancel()));
+    const ready=Promise.all([...files].map(file=>{
+      const img=new Image();
+      img.src=ASSET_BASE_PATH+'/'+file;
+      return img.decode().catch(()=>{});
+    }));
+    warming.set(n,ready);
+    return ready;
   }
-
-  /** 封面展开 + 书本打开（约 2 秒）+ 纸艺结构立起 */
+  async function prepare(n){
+    let timer;
+    root.inert=true;
+    try{
+      await Promise.race([warmUp(n),new Promise(resolve=>{timer=setTimeout(resolve,650)})]);
+    }finally{clearTimeout(timer);root.inert=false}
+  }
   async function open({instant=false}={}) {
     if (opened) return;
     opened = true;
-    root.classList.add('is-opening01');
-    if (!instant && !reduced.matches) {
-      const animations = [
-        cover.animate(
-          [{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-112deg)' }],
-          { duration: 1900, easing: 'cubic-bezier(.33,.02,.24,1)', fill: 'forwards' }
-        ),
-        volume.animate(
-          [{ transform: 'rotateX(5deg) scale(.87)' }, { transform: 'rotateX(5deg) scale(1)' }],
-          { duration: 1900, easing: 'cubic-bezier(.25,.8,.3,1)', fill: 'backwards' }
-        )
-      ];
-      animations[1].startTime = animations[0].startTime = document.timeline.currentTime;
-      await Promise.all(animations.map(a => a.finished));
-      animations[1].cancel();
-    }
-    cover.remove();
-    root.classList.remove('is-closed01', 'is-opening01');
-    root.classList.add('is-open01');
-    if(!instant)await raiseProps();
+    if(!instant)await prepare(chapter);
+    await openCover(root,volume,cover,instant);
+    warmUp(chapter+1);
     chrome.setTurnEnabled(true);
     bridge.emit('bookOpened');
   }
@@ -158,13 +156,15 @@ export function createPopUpBook(container, options = {}) {
     const reverse = opts.reverse ?? toChapter < chapter;
     const useTurn = opts.turn !== false && !reduced.matches;
     if (useTurn) {
+      await prepare(toChapter);
       const ok = await turnPage(root, () => { chapter = toChapter; renderCurrent(); }, { reverse });
       if (!ok) return false;
     } else {
       chapter = toChapter;
       renderCurrent();
-      await raiseProps();
+
     }
+    warmUp(chapter+1);
     bridge.emit('pageTurnDone', chapter);
     return true;
   }
@@ -184,7 +184,9 @@ export function createPopUpBook(container, options = {}) {
         return go(Number(payload));
       case 'setState':
         state = payload || state;
-        if (current?.hero) current.hero.update?.({ outfit: state.outfit || {} });
+        if (current?.hero && chapter !== 0 && chapter !== 4) current.hero.update?.({
+          outfit: chapter === 2 || (chapter === 3 && state.outfit?.essential !== 'backpack') ? {...state.outfit,essential:null} : state.outfit || {}
+        });
         return true;
       case 'setActiveHotspots':
         setActiveHotspots(spread, payload);
@@ -246,6 +248,7 @@ export function createPopUpBook(container, options = {}) {
   });
 
   renderCurrent();
+  if(chapter!==5)warmUp(chapter);
   chrome.setTurnEnabled(false);
 
   return {

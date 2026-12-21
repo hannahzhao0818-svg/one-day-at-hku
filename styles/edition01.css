@@ -38,11 +38,11 @@
 .is-closed01 .binding{width:5%}.fillet{inset:3% 4% 3% 9%}.fillet b{font-size:4cqw}
 }
 /* Use the supplied illustrated atlas as the common binding. */
-.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) :is(.block01,.ribbon01,.spine01,.crease01){display:none}
-.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) .volume01:before{content:"";position:absolute;left:0;width:100%;top:36%;height:71%;background:url("../assets/images/prologue-atlas.webp") center/100% 100% no-repeat;pointer-events:none}
-.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) .page01{background:none;box-shadow:none}
-.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) .page01:after{opacity:0}
-.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"]) .leaf01{top:37%;height:48%;border:3px double #cba65e}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"],[data-page="4"]) :is(.block01,.ribbon01,.spine01,.crease01){display:none}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"],[data-page="4"]) .volume01:before{content:"";position:absolute;left:0;width:100%;top:36%;height:71%;background:url("../assets/images/prologue-atlas.webp") center/100% 100% no-repeat;pointer-events:none}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"],[data-page="4"]) .spread01:not([data-scene=result06]) .page01{background:none;box-shadow:none}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"],[data-page="4"]) .page01:after{opacity:0}
+.book01.is-open01:is([data-page="0"],[data-page="1"],[data-page="2"],[data-page="3"],[data-page="4"]) .leaf01{top:37%;height:48%;border:3px double #cba65e}
 .book01.is-open01 .reading01{background:none}
 .booktitle p{color:var(--cream)}
 .booktitle .again07{position:static;font:italic 1.5cqw Georgia;margin-top:1.3cqw;background:none;border:0;color:#ffe3a3;text-decoration:underline}
@@ -55,7 +55,7 @@
 }
 
 /* Full-size spreads have their own paper underneath the moving sheet. */
-.book01.is-open01:is([data-page="4"],[data-page="5"]) .volume01::before {
+.book01.is-open01[data-page="5"] .volume01::before,.report-board01 {
   content:"";
   position:absolute;
   inset:-1.1% -1.1% -2.8%;
@@ -65,14 +65,3 @@
   pointer-events:none;
   z-index:-2;
 }
-.book01.is-turning01 .volume01 > .spread01:not(.fold-scene01):is([data-scene=graduation],[data-scene=result06]) > :is(.page01,.crease01),
-.book01.is-turning01 .spread01.full-sheet01 > .props01 {visibility:visible}
-.full-sheet01 {isolation:auto;transform-style:flat}
-.full-sheet01 .props01 {overflow:hidden;z-index:1}
-.full-sheet01 .turn-half01 {
-  z-index:3;
-  background:var(--paper-grain),radial-gradient(ellipse at 50% 30%,#fffaf0,#f2e5c8 70%,#e6d4b0);
-  box-shadow:inset 0 0 36px #9b7c4c3d,0 6px 20px #54381544;
-  transform-origin:left center;
-}
-.full-sheet01 .props01--left.turn-half01 {transform-origin:right center}

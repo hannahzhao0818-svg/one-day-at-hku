@@ -107,7 +107,10 @@ export function bindPrologue({root,actor,corner,hero,book,sign,prompt,caption,co
     caption.dataset.speaker = 'Nai Long   ·   ' + (line + 1) + ' / 3';
     chime([[392,523,659],[494,587],[523,659,784]][line]);
     book.disabled = true;
-    if (shared) book.hidden = true;
+    if (shared) {
+      book.classList.remove('is-active01');
+      book.classList.add('carried');
+    }
     else book.className = 'picked';
     hero.update({expression: ['confused','happy','proud'][line], tilt: ['left','bounce','idle'][line]});
     prompt.textContent = 'Show line →';
